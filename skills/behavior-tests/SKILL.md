@@ -5,6 +5,16 @@ description: "Use when planning, writing, or reviewing tests. Risk-first, behavi
 
 Tests prove OUR behavior and decisions to a user. Not coverage, not library behavior, not how the code works inside.
 
+Core pattern: **a test = a caller using a module through its interface.** If the test must reach past the interface, the module has the wrong shape (see `codebase-design`). Read `GLOSSARY.md` if present; names use its terms.
+
+```
+seam (module interface)  ->  scenario (Given/When/Then)  ->  one test  ->  one slice of code
+```
+
+## 0. Seams first
+
+Before any scenario, name the seams under test: the public interface where behavior is observed. One line each: what it catches, what it misses. Confirm with the user (grill round or ask); no test at an unconfirmed seam. Prefer few, deep seams (one per module a user or caller touches, plus one end-to-end) over many tests on small internals. Seam looks shallow (many tiny functions to test)? Say so and propose a deeper module via `codebase-design` instead of testing the pieces.
+
 ## 1. Plan: risks first
 
 Before any scenario, read spec, current code, existing tests/examples of the area. List what could go wrong in OUR logic, one line each (what breaks, who notices, how bad):
@@ -12,7 +22,7 @@ Before any scenario, read spec, current code, existing tests/examples of the are
 - silent wrong results, data loss/corruption, security, regressions of existing behavior, boundaries (0, 1, many, page edges), failure/partial responses, compatibility.
 - Not library/framework behavior (pandas, pystac, bcrypt, datetime math).
 
-Then scenarios from risks + acceptance criteria, Given/When/Then, each linked to a risk. Mostly edge, boundary, error paths; few happy paths. One end-to-end scenario of the main user workflow (real orchestrator/loop over the new component, external services faked).
+Then scenarios from risks + acceptance criteria, Given/When/Then, each linked to a risk and a seam. Mostly edge, boundary, error paths; few happy paths. One end-to-end scenario of the main user workflow (real orchestrator/loop over the new component, external services faked). Order scenarios as **vertical slices**: simplest observable behavior first (tracer bullet), each next one adding one behavior.
 
 ## 2. Write
 
@@ -40,10 +50,12 @@ Then scenarios from risks + acceptance criteria, Given/When/Then, each linked to
 
 ## 4. Prove: red, then mutation
 
+- Loop is **vertical**: one test red, minimal code green, next. No bulk implementation against a pile of red tests, no speculative features. Independent Test Author writes the ordered slices; implementer turns them green one at a time.
+- Verify through the interface, not a side channel: `createUser` then `getUser`, not a raw DB query.
 - Before implementation: run, confirm fail for the right reason (missing behavior), not import/syntax/fixture errors. New test passes immediately: it tests existing behavior; fix the test.
 - Green means the project's full suite, not only the new file.
 - After green: record `git diff` of production files. Per risk, apply one small mutation that reintroduces it (off-by-one, dropped filter, skipped page, swallowed error, wrong default, missing side effect, empty return, missing validation), run tests, restore exactly. Confirm production diff equals recorded one. Report killed/survived; survivor = missing test. If a mutation tool is installed (`mutmut`, PIT, Stryker), may run it scoped to changed files instead.
 
 ## Review use
 
-Reviewing tests: flag internal-coupled assertions, change detectors, mirror assertions, assertions on mocks, partial fake data, library tests, logic in tests, missing risk coverage, missing end-to-end test.
+Reviewing tests: flag internal-coupled assertions, change detectors, mirror assertions, assertions on mocks, partial fake data, library tests, logic in tests, missing risk coverage, missing end-to-end test, tests at unconfirmed seams, tests of shallow pieces that a deeper interface test would replace (replace, don't layer: delete the old ones), bulk-written tests with no slice order.

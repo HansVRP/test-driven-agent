@@ -9,19 +9,19 @@ Canonical workflow. Lead owns scope and final proof. Workers do bounded executio
 ## Risk Tiers
 
 - **Trivial:** explanation, docs-only, or mechanical change with no behavior impact. Act directly; no plan or delegation.
-- **Routine:** bounded, reversible, low-risk behavior change. Short plan: (1) inspect scope and choose a focused check, (2) make the smallest change, (3) run the check and report. No spec, Test Author, mutation pass, or separate review required. No approval pause when request and acceptance criteria are clear.
+- **Routine:** bounded, reversible, low-risk behavior change. Short plan: (1) inspect scope and choose a focused check, (2) make the smallest change, (3) run the check and report. No spec, Test Author, mutation pass, or separate review required. No approval pause when request and acceptance criteria are clear. Unclear behavior or a design choice: grill first (`grill-me`).
 - **High-risk:** security/privacy, data loss or migration, public contract changes, broad/cross-cutting behavior, or unclear acceptance criteria. Use the eight-step plan. Apply safeguards proportionally; skip handoffs that do not reduce risk.
 
 For every non-trivial task, show a numbered `Plan:` and track the same steps in todos. Replan only when discovery changes scope, and explain why. Mark skipped conditional steps with a brief reason. Ask only about consequential unresolved choices; use `ASSUMED:` for low-risk decisions. Use Repo Recon when ownership or structure is genuinely unknown.
 
 ## High-Risk Plan
 
-1. Clarify behavior, acceptance criteria, and risks; ask only unresolved consequential questions (`grill-me` if materially ambiguous).
+1. Clarify behavior, acceptance criteria, and risks with `grill-me` (default for non-trivial work; skip only when the request already pins behavior, failure cases, and acceptance criteria). Settle modules touched and their interfaces (`codebase-design`); update `GLOSSARY.md` (`domain-modeling`).
 2. Write a short `spec.md` when it clarifies the contract; settle remaining decisions; get user sign-off before step 6.
-3. Identify risk-based usage scenarios.
+3. Confirm seams (module interfaces), then risk-based usage scenarios as ordered vertical slices (`behavior-tests`).
 4. Write behavior tests independently (Test Author) when that adds assurance.
 5. Confirm tests fail for the intended reason; protect them in `protected-tests.md`.
-6. Implement the smallest change without editing protected tests.
+6. Implement the smallest change, slice by slice (red, minimal green, next), without editing protected tests.
 7. Run focused/full validation; mutation checks only for critical risks where a surviving mutant would be consequential.
 8. Review independently (Quality Gate) and report evidence.
 
