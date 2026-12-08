@@ -23,13 +23,14 @@ Lead names mode. Input: spec path, `decisions.md` path; `tests` mode also `scena
 
 Skill step 1. Read current code freely; never the Worker's in-progress changes. Return:
 
-1. **Risks** - ≤10, one line each.
-2. **Scenarios** - ≤10, Given/When/Then, linked risk/criterion, incl. one end-to-end.
-3. **Questions** - expected behavior the spec leaves open (edge data, failure, compatibility, what "faster"/"better" means measurably). Numbered, 2-5 options, recommended first + why.
+1. **Seams** - the public interfaces under test, one line each: catches / misses. Flag shallow ones.
+2. **Risks** - ≤10, one line each.
+3. **Scenarios** - ≤10, ordered as vertical slices (tracer bullet first), Given/When/Then, linked seam + risk/criterion, incl. one end-to-end.
+4. **Questions** - expected behavior the spec leaves open (edge data, failure, compatibility, what "faster"/"better" means measurably). Numbered, 2-5 options, recommended first + why.
 
 ### `tests`
 
-Skill steps 2-3 for confirmed scenarios, then skill step 4 red check.
+Skill steps 2-3 for confirmed seams and scenarios, in slice order, then skill step 4 red check. Tests only at confirmed seams, through the interface. Use project `GLOSSARY.md` terms in names.
 
 ### `mutation` (after green)
 

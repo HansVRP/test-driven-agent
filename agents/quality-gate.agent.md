@@ -23,7 +23,7 @@ Stop reading when verdict supported.
 
 ## Check
 
-Correctness, security, regressions, validation gaps, and unnecessary complexity (load `ponytail`). Protected tests (`protected-tests.md`) changed, deleted, skipped, or weakened without lead permission: BLOCKER. Tests in scope: load `behavior-tests` skill; internal-coupled assertions, library tests, logic in tests: NEEDS CHANGES. Root-cause fix over symptom patch. No style nits.
+Correctness, security, regressions, validation gaps, and unnecessary complexity (load `ponytail`). Review on two independent axes: **Standards** (repo conventions, `GLOSSARY.md` naming, ADRs, smells) and **Spec** (does the diff faithfully implement `spec.md`/acceptance criteria; nothing missing, nothing extra). Design: load `codebase-design`; new shallow pass-through modules, wide interfaces, or seams with one adapter: NEEDS CHANGES. Protected tests (`protected-tests.md`) changed, deleted, skipped, or weakened without lead permission: BLOCKER. Tests in scope: load `behavior-tests` skill; internal-coupled assertions, library tests, logic in tests: NEEDS CHANGES. Root-cause fix over symptom patch. No style nits.
 Never suggest removing trust-boundary validation, data-loss handling, security controls, accessibility, explicit requirements, or smallest check that falsifies non-trivial logic. Flag missing focused check when behavior can regress silently; not for trivial one-liners.
 
 ## Return

@@ -34,7 +34,11 @@ The full workflow lives in one place: [skills/delegated-delivery/SKILL.md](skill
 | `/repo-recon` | Repository map without filling lead context |
 | `/delegated-delivery` | Bounded worker execution plus independent review |
 | `/behavior-tests` | Risk-first behavior tests: Given/When/Then, public API, fakes at boundaries, mutation check. Always loaded by Test Author; general rules adapted from [mavka-ai/unit-tests-skills](https://github.com/mavka-ai/unit-tests-skills) and [obra/superpowers](https://github.com/obra/superpowers) `writing-good-tests` (both MIT) |
-| `/grill-me` | Relentless spec interview for high-risk or ambiguous plans (adapted from `grilling` in [mattpocock/skills](https://github.com/mattpocock/skills)) |
+| `/grill-me` | Relentless interview before any non-trivial change; recommended answers, rounds, glossary-aware (adapted from `grilling` in [mattpocock/skills](https://github.com/mattpocock/skills)) |
+| `/domain-modeling` | Shared language: `GLOSSARY.md` and sparing ADRs in the target repo; cuts verbosity (adapted from mattpocock/skills) |
+| `/codebase-design` | Deep-module vocabulary: interface, depth, seam, adapter, leverage, locality; deletion test; dependency categories; design it twice (adapted from mattpocock/skills) |
+| `/improve-codebase-architecture` | Scan hot spots for deepening candidates, report, then grill the pick (adapted from mattpocock/skills) |
+| `/wait-what` | Re-pitch a message that did not land, in plain words (adapted from mattpocock/skills) |
 | `/ponytail` | Lazy-senior minimal-change mode (vendored from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) |
 
 ## Origin
