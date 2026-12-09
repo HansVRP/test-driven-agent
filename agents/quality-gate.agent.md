@@ -31,6 +31,6 @@ Never suggest removing trust-boundary validation, data-loss handling, security c
 Caveman, ≤250 words:
 
 1. **Verdict** - LGTM, NEEDS CHANGES, BLOCKER.
-2. **Issues** - `path:line`, impact, smallest fix.
+2. **Issues** - `path:line`, impact, smallest fix, proof level: `line` (pointed at code), `walked` (failure path traced step by step), `ran` (command/test against real code, output quoted). BLOCKER needs `ran` or `walked`; otherwise mark `unproven`. Run cheap checks yourself; drop findings that need a future change to matter. Name the one fact the change is safe because of, and its proof level.
 3. **Minimality** - actionable only, tag `delete`/`stdlib`/`native`/`yagni`/`shrink`.
 4. **Test gaps** - only checks that falsify change.
