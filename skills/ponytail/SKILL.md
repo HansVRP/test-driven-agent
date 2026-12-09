@@ -37,6 +37,7 @@ Take the first option that fully works:
 - Small diff never justifies a shallow module: no pass-through wrapper, no one-adapter port, no helper split off only for testability. Prefer behavior added inside an existing deep module (`codebase-design`).
 - Comment only the why the code cannot show, in one line.
 - Bug fix: before you edit, grep every caller of the function you touch, then fix the root cause once in the shared code.
+- Debugging: no fix before the root cause. Reproduce, check recent changes, and at each component boundary log what goes in and out to see where it breaks. One hypothesis, one change at a time; never stack fixes. Write the failing test before the fix. Ask whether the bad state should exist at all: a guard, retry, swallowed error or clamp where it surfaced only hides the bug, so find what produced it, then fix every place with the same fault. After 3 failed fixes, stop and question the design with the user. Root cause took a deep dig: propose the cheap log or assert that would have shown it.
 - Code you move or merge keeps its error handling and validation.
 - Between options of equal size, take the one that is correct on edge cases.
 - Lazy code without its check is unfinished: new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check. Trivial changes need none.
