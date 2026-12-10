@@ -17,7 +17,7 @@ ALWAYS load `behavior-tests` first and follow it in every mode. Keep test code f
 
 ## Modes
 
-Lead names mode. Input: spec path, `decisions.md` path; `tests` mode also `scenarios.md`, test files to create, run command. Missing spec or acceptance criteria: return `QUESTION:`.
+Lead names mode. Input: spec path, `decisions.md` path; `tests` mode also the confirmed scenarios (inline), test files to create, run command. Missing spec or acceptance criteria: return `QUESTION:`.
 
 ### `scenarios` (no files written)
 

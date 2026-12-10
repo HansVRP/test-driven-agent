@@ -1,7 +1,6 @@
 ---
 name: wait-what
 description: Use when the user says the last message did not land ("wait what", "I don't follow", "explain simpler"). Re-pitch it in plain words with the missing context.
-disable-model-invocation: true
 ---
 
 Last message failed. Not the user's fault.

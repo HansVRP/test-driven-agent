@@ -38,8 +38,15 @@ function trim(text, toolName) {
   const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '');
   if (clean.length < MIN_CHARS) return null;
 
-  const file = spill(text, toolName);
-  const note = `[trimmed ${clean.length} chars; full output: ${file} — grep it, do not re-run]`;
+  // Build with a placeholder; spill only if the result actually shrinks the text.
+  const FILE = '\u0000FILE\u0000';
+  const note = `[trimmed ${clean.length} chars; full output: ${FILE} — grep it, do not re-run]`;
+  const out = build(clean, note);
+  if (out.length - FILE.length + 300 >= text.length) return null;
+  return out.replace(FILE, () => spill(text, toolName));
+}
+
+function build(clean, note) {
   const lines = clean.split('\n');
   if (lines.length <= HEAD + TAIL) {
     return `${clean.slice(0, 4000)}\n${note}\n${clean.slice(-4000)}`;

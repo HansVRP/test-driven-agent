@@ -1,7 +1,6 @@
 ---
 name: improve-codebase-architecture
 description: Scan a codebase for deepening opportunities (shallow modules to merge behind a small interface), present candidates, then grill the chosen one. Use when the user asks to improve architecture, find refactors, reduce complexity, or make the code easier to test and navigate.
-disable-model-invocation: true
 ---
 
 Surface architectural friction; propose **deepening candidates**. Survey, not rescue. Load `codebase-design` (vocabulary, use exactly) and read `GLOSSARY.md` + ADRs of the area first. Do not re-litigate ADRs.

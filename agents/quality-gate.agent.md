@@ -1,7 +1,7 @@
 ---
 description: "Independent quality and security review subagent. Use for any code review (own changes, PRs, branches, other repositories) to find correctness, OWASP, regression, and unnecessary-complexity risks without changing files."
 name: "Quality Gate"
-model: ["Claude Sonnet 5.5 (copilot)", "Claude Opus 5.5 (copilot)", "GPT-6.1 Sol (copilot)"]
+model: ["Claude Sonnet 5.5 (copilot)", "Claude Opus 5.5 (copilot)", "GPT-6.2 Sol (copilot)"]
 tools: [execute, read, search, skill]
 reasoning-effort: high
 user-invocable: false
@@ -24,6 +24,7 @@ Stop reading when verdict supported.
 ## Check
 
 Correctness, security, regressions, validation gaps, and unnecessary complexity (load `ponytail`). Review on two independent axes: **Standards** (repo conventions, `GLOSSARY.md` naming, ADRs, smells) and **Spec** (does the diff faithfully implement `spec.md`/acceptance criteria; nothing missing, nothing extra). Design: load `codebase-design`; new shallow pass-through modules, wide interfaces, or seams with one adapter: NEEDS CHANGES. Protected tests (`protected-tests.md`) changed, deleted, skipped, or weakened without lead permission: BLOCKER. Tests in scope: load `behavior-tests` skill; internal-coupled assertions, library tests, logic in tests: NEEDS CHANGES. Root-cause fix over symptom patch. No style nits.
+**Check-silencing guard:** diff adds lint/type ignores (`noqa`, `type: ignore`, `eslint-disable`, `@ts-ignore`), skip/xfail markers, loosened thresholds, removed or commented-out checks or hooks, `--no-verify`, broad catch-and-continue, or deleted tests without a stated reason: BLOCKER unless lead permission is cited. User-visible change with no demo notebook or runnable demo (`demo-notebook`) and no stated skip reason: NEEDS CHANGES.
 Never suggest removing trust-boundary validation, data-loss handling, security controls, accessibility, explicit requirements, or smallest check that falsifies non-trivial logic. Flag missing focused check when behavior can regress silently; not for trivial one-liners.
 
 ## Return
