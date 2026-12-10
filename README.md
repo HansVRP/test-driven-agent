@@ -8,8 +8,8 @@ Risk-based development plugin for VS Code Copilot. Routine tasks take a direct, 
 | --- | --- | --- | --- |
 | Test Driven Agent (lead) | Claude Opus 5.5 | Ask, memory, skills, read, edit, delegate | Plans with the user, delegates, decides, checks |
 | Research Scout | Claude Sonnet 5.5 (escalation: Claude Opus 5.5) | Read, search, web, skills (read-only) | Web research via built-in search and fetch, repository maps |
-| Repository Worker | GPT only: GPT-5.3-Codex (escalation: GPT-6.1 Sol) | All | Named-file edits, builds, tests, scripts |
-| Quality Gate | Per task: Claude Sonnet 5.5 (routine), Claude Opus 5.5 or GPT-6.1 Sol (high-risk); never the implementer's or Test Author's model | Read, search, shell, skills | Independent correctness, security, minimality review |
+| Repository Worker | GPT only: GPT-5.3-Codex (escalation: GPT-6.2 Sol) | All | Named-file edits, builds, tests, scripts |
+| Quality Gate | Per task: Claude Sonnet 5.5 (routine), Claude Opus 5.5 or GPT-6.2 Sol (high-risk); never the implementer's or Test Author's model | Read, search, shell, skills | Independent correctness, security, minimality review |
 | Test Author | Claude only: Claude Sonnet 5.5 (escalation: Claude Opus 5.5) | Read, search, edit, shell, skills | Writes failing behavior tests from spec + current code/tests, before implementation |
 
 Worker gets every tool, so MCP servers you add are available to it in new sessions. Scout is limited to read-only tools.
@@ -18,7 +18,7 @@ Worker gets every tool, so MCP servers you add are available to it in new sessio
 
 The full workflow lives in one place: [skills/delegated-delivery/SKILL.md](skills/delegated-delivery/SKILL.md). Summary:
 
-- **Risk tiers:** trivial/docs-only work stays direct. Routine, bounded changes get a short plan and one focused check, no approval pause. High-risk changes (security/privacy, data loss/migration, public contracts, broad behavior, unresolved requirements) use an eight-step spec-first plan with user sign-off before implementation, optional independent tests from Test Author (protected from implementation edits), and Quality Gate review.
+- **Risk tiers:** trivial/docs-only work stays direct. Routine, bounded changes get a short plan and one focused check, no approval pause. High-risk changes (security/privacy, data loss/migration, public contracts, broad behavior, unresolved requirements) use the spec-first High-Risk Plan with user sign-off before implementation, optional independent tests from Test Author (protected from implementation edits), and Quality Gate review.
 - **User involvement:** ask about consequential unresolved choices, not internal implementation details. Subagents return `QUESTION:` instead of guessing and `ASSUMED:` for low-risk choices.
 - **Delegation:** only when isolation or parallelism is worth the handoff. Subagents return capped summaries, never transcripts.
 - **Model separation:** no model both implements and judges. Test Author is Claude-only, Repository Worker GPT-only; Quality Gate never uses the implementer's or Test Author's model. Default to cheaper models; escalate (Sonnet->Opus, Codex->Sol) on repeated failure, unclear root cause, high-risk scope, or conflicting evidence.
@@ -38,6 +38,11 @@ The full workflow lives in one place: [skills/delegated-delivery/SKILL.md](skill
 | `/domain-modeling` | Shared language: `GLOSSARY.md` and sparing ADRs in the target repo; cuts verbosity (adapted from mattpocock/skills) |
 | `/codebase-design` | Deep-module vocabulary: interface, depth, seam, adapter, leverage, locality; deletion test; dependency categories; design it twice (adapted from mattpocock/skills) |
 | `/improve-codebase-architecture` | Scan hot spots for deepening candidates, report, then grill the pick (adapted from mattpocock/skills) |
+| `/demo-notebook` | Runnable notebook. Demo mode: happy path, before/after, failure cases, editable try-it cell, asserts, for every user-visible change. Prototype mode: throwaway variants that answer a design question before implementing (inspired by `pr`/`prototype` in mattpocock/skills and pstack's prove-it-works skills) |
+| `/pr` | PR body: summary visual, before/after evidence, merge-danger call (one-way/two-way door, blast radius) (adapted from `pr` in mattpocock/skills) |
+| `/diagnosing-bugs` | Gated loop: reproduce, minimise, hypothesise, instrument, fix, regression test (adapted from mattpocock/skills) |
+| `/retro` | Session retrospective that proposes environment fixes (checks, pointers, trimmed steering, skill edits); merges Pocock's `retro` and pstack's `reflect` |
+| `/handoff` | Compact the session into a short file for a fresh agent (adapted from mattpocock/skills) |
 | `/wait-what` | Re-pitch a message that did not land, in plain words (adapted from mattpocock/skills) |
 | `/ponytail` | Lazy-senior minimal-change mode (vendored from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) |
 

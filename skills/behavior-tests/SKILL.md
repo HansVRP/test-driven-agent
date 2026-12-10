@@ -53,8 +53,8 @@ Then scenarios from risks + acceptance criteria, Given/When/Then, each linked to
 - Loop is **vertical**: one test red, minimal code green, next. No bulk implementation against a pile of red tests, no speculative features. Independent Test Author writes the ordered slices; implementer turns them green one at a time.
 - Verify through the interface, not a side channel: `createUser` then `getUser`, not a raw DB query.
 - Before implementation: run, confirm fail for the right reason (missing behavior), not import/syntax/fixture errors. New test passes immediately: it tests existing behavior; fix the test.
-- Green means the project's full suite, not only the new file.
-- After green: record `git diff` of production files. Per risk, apply one small mutation that reintroduces it (off-by-one, dropped filter, skipped page, swallowed error, wrong default, missing side effect, empty return, missing validation), run tests, restore exactly. Confirm production diff equals recorded one. Report killed/survived; survivor = missing test. If a mutation tool is installed (`mutmut`, PIT, Stryker), may run it scoped to changed files instead.
+- Green: focused tests first, then the full suite before claiming done; never only the new file.
+- Mutation check, when `delegated-delivery` calls for it (critical risks): after green, record `git diff` of production files. Per risk, apply one small mutation that reintroduces it (off-by-one, dropped filter, skipped page, swallowed error, wrong default, missing side effect, empty return, missing validation), run tests, restore exactly. Confirm production diff equals recorded one. Report killed/survived; survivor = missing test. 
 
 ## Review use
 
