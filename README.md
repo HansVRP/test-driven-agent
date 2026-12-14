@@ -44,6 +44,7 @@ The full workflow lives in one place: [skills/delegated-delivery/SKILL.md](skill
 | `/retro` | Session retrospective that proposes environment fixes (checks, pointers, trimmed steering, skill edits); merges Pocock's `retro` and pstack's `reflect` |
 | `/handoff` | Compact the session into a short file for a fresh agent (adapted from mattpocock/skills) |
 | `/wait-what` | Re-pitch a message that did not land, in plain words (adapted from mattpocock/skills) |
+| `/openeo-job-tuning` | openEO batch job triage from a job ID: failure diagnosis, process-graph and UDF optimization, job options sized from measured usage (VITO openEO Admin, Spark History, Grafana) |
 | `/ponytail` | Lazy-senior minimal-change mode (vendored from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) |
 
 ## Origin
