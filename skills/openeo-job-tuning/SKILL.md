@@ -1,6 +1,6 @@
 ---
 name: openeo-job-tuning
-description: Use when given an openEO batch job ID (j-...) or a VITO openEO Admin (VoA) link and asked why a job failed, was slow or expensive, or how to optimize its process graph, UDFs, or job options (executor memory, overhead, python-memory, max-executors). CDSE/Terrascope backends.
+description: Use when given an openEO batch job ID (j-...) or a VITO openEO Admin (VoA) link and asked why a job failed, was slow or expensive, or how to optimize its process graph, UDFs, or job options (executor memory, overhead, python-memory, max-executors). CDSE/Terrascope backends. Links only accesisble via VITO VPN.
 ---
 
 Evidence first. Every claim cites a metric, log line, or graph node. Facts from the job beat general advice; general advice is a hypothesis until a rerun confirms it.
